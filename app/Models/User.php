@@ -29,4 +29,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function isPhotographer(): bool
+    {
+        return $this->role === 'photographer';
+    }
 }
