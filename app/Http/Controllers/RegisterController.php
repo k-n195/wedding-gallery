@@ -20,6 +20,6 @@ class RegisterController extends Controller
         // Only the validated fields are saved, so a role sent in the form is ignored.
         User::create($validated);
 
-        return redirect()->route('register')->with('status', 'Your account has been created.');
+        return redirect()->route('login')->with('status', 'Your account has been created. Please log in.');
     }
 }
