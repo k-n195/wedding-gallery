@@ -13,11 +13,13 @@
         input { width: 100%; padding: .65rem; margin-top: .25rem; font: inherit; border: 1px solid #8a7f74; border-radius: 6px; }
         button { margin-top: 1.5rem; padding: .7rem 1.25rem; font: inherit; font-weight: 600; color: #fff; background: #7a4b3a; border: 0; border-radius: 6px; cursor: pointer; }
         .error { margin: .25rem 0 0; color: #a3201a; }
+        .success { padding: .75rem 1rem; background: #e5f2e6; color: #1d5226; border-radius: 6px; }
     </style>
 </head>
 <body>
     <header>{{ config('app.name') }}</header>
     <main>
+        @if (session('status')) <p class="success" role="status">{{ session('status') }}</p> @endif
         @yield('content')
     </main>
 </body>
