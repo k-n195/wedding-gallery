@@ -23,6 +23,9 @@
         <span>{{ config('app.name') }}</span>
         <nav>
             @auth
+                @if (auth()->user()->isPhotographer())
+                    <a href="{{ route('admin') }}">Photographer area</a>
+                @endif
                 <a href="{{ route('dashboard') }}">My account</a>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
